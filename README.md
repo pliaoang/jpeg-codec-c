@@ -21,19 +21,7 @@ The goal was to understand every stage of a transform codec by implementing it b
 
 ## Method
 
-```mermaid
-flowchart LR
-    A[BMP] --> B[RGB → YCbCr]
-    B --> C[8×8 blocks<br/>level shift −128]
-    C --> D[2-D DCT]
-    D --> E[Quantize<br/>JPEG Annex K tables]
-    E --> F[Zig-zag]
-    F --> G[DC: DPCM]
-    F --> H[AC: run-length]
-    G --> I[Huffman<br/>DC-Y / DC-CbCr / AC-Y / AC-CbCr]
-    H --> I
-    I --> J[Bit packing<br/>56-byte header]
-```
+![Encoder and decoder pipeline](docs/figures/pipeline.png)
 
 1. **Color transform.** BT.601 full-range RGB→YCbCr (as in JFIF), so luminance and chrominance can be quantized differently.
 2. **2-D DCT.** The 64 cosine basis images are precomputed once; each 8×8 block (after subtracting 128) is projected onto them. Energy compacts into a few low-frequency coefficients.
