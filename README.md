@@ -1,6 +1,6 @@
 # jpeg-codec-c — a JPEG-style image codec written from scratch in C
 
-> **Course:** Multimedia Signal Processing (U3229), National Taipei University, Fall 2022  |  Individual project
+> **Course:** Multimedia Signal Processing (U3229), National Taipei University, Fall 2022  |  Individual
 
 A baseline-JPEG-style encoder and decoder written in plain C with **no image or compression libraries**: BMP I/O, RGB→YCbCr, 8×8 2-D DCT, quantization, zig-zag scan, DPCM for DC, run-length coding for AC, Huffman coding with four code tables, and bit packing into a binary file. The decoder reverses every step.
 
